@@ -154,6 +154,11 @@ nav a.cur{color:var(--acc)}
 .lightbox .close{justify-self:end}
 .lightbox-bar{display:flex;align-items:center;gap:16px}
 .lightbox-bar p{flex:1;font-size:16px}
+.brands a:hover{color:var(--acc)}
+.brands span:not(:has(a)){color:#999}
+.hint{font-size:15px;color:var(--mute);margin-top:10px}
+.watch{color:var(--acc);white-space:nowrap}
+.watch:hover{text-decoration:underline}
 .cam{position:relative;overflow:hidden;aspect-ratio:16/9;background:#eceae6}
 .cam canvas,.cam video{position:absolute;inset:0;width:100%;height:100%;display:block}
 .cam video{opacity:0}
@@ -220,3 +225,14 @@ nav a.cur{color:var(--acc)}
   .nextprev .next{flex-direction:row;text-align:left}
   .nextprev img{width:132px}
 }
+
+/* filmed portraits */
+.portrait{display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:center;margin-top:72px}
+.portrait-img{position:relative;display:block;aspect-ratio:16/10;overflow:hidden;background:#000;color:#fff}
+.portrait-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s ease}
+.portrait-img:hover img{transform:scale(1.04)}
+.portrait-img .play{position:absolute;left:22px;bottom:22px;font:500 13px Jost,sans-serif;letter-spacing:.16em;text-transform:uppercase;border:1px solid rgba(255,255,255,.8);padding:10px 16px;background:rgba(0,0,0,.35)}
+.portrait .label{color:var(--acc)}
+.portrait h3{font-size:clamp(36px,4.6vw,64px);margin:12px 0 20px}
+.portrait p{font-size:20px;color:#333;margin-bottom:16px}
+@media (max-width:900px){.portrait{grid-template-columns:1fr;gap:28px;margin-top:48px}}

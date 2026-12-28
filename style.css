@@ -154,6 +154,9 @@ nav a.cur{color:var(--acc)}
 .lightbox .close{justify-self:end}
 .lightbox-bar{display:flex;align-items:center;gap:16px}
 .lightbox-bar p{flex:1;font-size:16px}
+.brands a:hover{color:var(--acc)}
+.brands span:not(:has(a)){color:#999}
+.hint{font-size:15px;color:var(--mute);margin-top:10px}
 .watch{color:var(--acc);white-space:nowrap}
 .watch:hover{text-decoration:underline}
 .cam{position:relative;overflow:hidden;aspect-ratio:16/9;background:#eceae6}

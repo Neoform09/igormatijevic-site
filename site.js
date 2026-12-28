@@ -1,7 +1,7 @@
 document.querySelectorAll('.tile').forEach(t=>{
   const id=t.dataset.id;
   const img=new Image(); img.alt=''; img.loading='lazy';
-  img.src='https://i.ytimg.com/vi/'+id+'/maxresdefault.jpg';
+  img.src=t.dataset.img||'https://i.ytimg.com/vi/'+id+'/maxresdefault.jpg';
   img.onload=()=>{ if(img.naturalWidth<200) img.src='https://i.ytimg.com/vi/'+id+'/hqdefault.jpg'; };
   img.onerror=()=>{ img.src='https://i.ytimg.com/vi/'+id+'/hqdefault.jpg'; };
   t.prepend(img);

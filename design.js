@@ -65,8 +65,9 @@
       if (!img.dataset.face || calm || p.dataset.view !== 'slides') return;
       try { await img.decode(); } catch { return; }
       if (i !== cur) return;
-      const [fx, fy] = img.dataset.face.split(' ').map(v => v / 100), s = 1.5;
+      const [fx, fy] = img.dataset.face.split(' ').map(v => v / 100);
       const W = img.clientWidth, H = img.clientHeight, k = Math.min(W / img.naturalWidth, H / img.naturalHeight);
+      const s = Math.max(1.5, W / (img.naturalWidth * k) * 1.02); // tall pictures: start by filling the width
       const at = (box, size, f, to) => { // keep the frame filled
         const o = (box - size) / 2;
         return Math.min(-s * o, Math.max(box - s * (o + size), box * to - s * (o + size * f))) / box * 100;

@@ -240,3 +240,6 @@ nav a.cur{color:var(--acc)}
 
 .films{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-bottom:56px}.films figcaption{font-size:15px;color:var(--mute);margin-top:10px}
 @media(max-width:760px){.films{grid-template-columns:1fr}.films .player{width:100%;margin:0}}
+
+.press{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:start;margin-bottom:56px;padding-top:40px;border-top:1px solid #ddd}.press img{display:block;width:100%;height:auto;border:1px solid #ddd}.press h2{font-size:clamp(28px,3vw,42px);margin:8px 0 14px}.press p{margin:0 0 18px}.press ul{list-style:none;margin:0 0 18px;padding:0}.press li{padding:7px 0;border-bottom:1px solid #eee}.press li b{display:inline-block;min-width:170px;font-weight:400;color:var(--mute)}.press .watch{color:var(--accent,#d9541e)}
+@media(max-width:760px){.press{grid-template-columns:1fr;gap:24px}}

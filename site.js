@@ -48,9 +48,12 @@ setLang(l);
     if (!box) make();
     const c = a.closest('figcaption, .lightbox-bar p');
     if (c) { name.innerHTML = c.innerHTML; name.querySelectorAll('a').forEach(x => x.remove()); }
-    else name.textContent = a.textContent;
+    else {
+      const h = a.closest('.project')?.querySelector('h1, h2, h3'), i = a.querySelector('img');
+      if (h) name.innerHTML = h.innerHTML; else if (i) name.textContent = i.alt; else name.innerHTML = a.innerHTML;
+    }
     const f = document.createElement('iframe');
-    f.src = url; f.title = name.textContent.trim(); f.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture'; f.allowFullscreen = true;
+    f.src = url; f.title = name.innerText.trim(); f.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture'; f.allowFullscreen = true;
     f.referrerPolicy = 'strict-origin-when-cross-origin';
     stage.replaceChildren(f);
     box.showModal();

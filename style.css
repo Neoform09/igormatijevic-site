@@ -248,3 +248,4 @@ nav a.cur{color:var(--acc)}
 @media(max-width:760px){.press{grid-template-columns:1fr;gap:24px}}
 .project:has(.shots figure:only-child) .slide-nav{display:none}
 #next{padding-bottom:0}#next .head{margin-bottom:0}#lev{padding-top:56px}
+.film h2{font-size:clamp(32px,4vw,56px);margin:12px 0 22px}.film p b{font-weight:500}

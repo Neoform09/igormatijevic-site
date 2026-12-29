@@ -57,6 +57,26 @@
     const next = button('arrow', '→', 'Naslednja / Next');
     const num = document.createElement('span'); num.className = 'count';
     const thumbs = document.createElement('div'); thumbs.className = 'thumbs';
+    const seconds = +p.dataset.seconds || SECONDS;
+    // group photos (data-face="x y", in %): start close on that face, then open to the whole picture
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const open = async i => {
+      const img = list[i].querySelector('img');
+      if (!img.dataset.face || calm || p.dataset.view !== 'slides') return;
+      try { await img.decode(); } catch { return; }
+      if (i !== cur) return;
+      const [fx, fy] = img.dataset.face.split(' ').map(v => v / 100), s = 1.5;
+      const W = img.clientWidth, H = img.clientHeight, k = Math.min(W / img.naturalWidth, H / img.naturalHeight);
+      const at = (box, size, f, to) => { // keep the frame filled
+        const o = (box - size) / 2;
+        return Math.min(-s * o, Math.max(box - s * (o + size), box * to - s * (o + size * f))) / box * 100;
+      };
+      const x = at(W, img.naturalWidth * k, fx, .5), y = at(H, img.naturalHeight * k, fy, .42);
+      img.getAnimations().forEach(a => a.cancel());
+      img.style.transformOrigin = '0 0';
+      img.animate([{ transform: `translate(${x}%,${y}%) scale(${s})` }, { transform: 'translate(0%,0%) scale(1)' }],
+        { delay: 1100, duration: 2800, easing: 'cubic-bezier(.45,0,.25,1)', fill: 'backwards' });
+    };
     let cur = 0;
     const mark = i => {
       cur = i;
@@ -73,9 +93,12 @@
       if (ghost) ghost.remove();
       const g = ghost = list[cur].cloneNode(true);
       g.classList.add('ghost'); g.inert = true;
+      const was = list[cur].querySelector('img');
+      if (was.dataset.face) { g.querySelector('img').style.transform = getComputedStyle(was).transform; g.querySelector('img').style.transformOrigin = '0 0'; }
       stage.append(g);
       mark(i);
       track.scrollTo({ left: i * track.clientWidth, behavior: 'instant' });
+      open(i);
       g.animate([{ opacity: 1 }, { opacity: 0 }], { duration: FADE * 1000, easing: 'ease-in-out', fill: 'forwards' }).onfinish = () => g.remove();
     };
 
@@ -91,13 +114,14 @@
         if (p.dataset.view !== 'slides' || touching || document.hidden) return;
         const n = (cur + 1) % list.length;
         if (list[n].querySelector('img').complete) go(n);
-      }, SECONDS * 1000);
+      }, seconds * 1000);
     };
     const stop = () => { playing = false; run(); };
     play.onclick = () => { playing = !playing; run(); };
     track.addEventListener('touchstart', () => { touching = true; }, { passive: true });
     ['touchend', 'touchcancel'].forEach(e => track.addEventListener(e, () => { touching = false; }));
     new IntersectionObserver(([e]) => {
+      if (e.isIntersecting && !visible && playing) open(cur);
       visible = e.isIntersecting;
       if (visible) list.forEach(f => { f.querySelector('img').loading = 'eager'; });
       run();
@@ -115,7 +139,7 @@
       timer = setTimeout(() => {
         if (p.dataset.view !== 'slides') return;
         const i = Math.round(track.scrollLeft / track.clientWidth);
-        if (i !== cur) { stop(); mark(i); } // swiped by hand
+        if (i !== cur) { stop(); mark(i); open(i); } // swiped by hand
       }, 120);
     }, { passive: true });
     nav.append(prev, play, num, thumbs, next);

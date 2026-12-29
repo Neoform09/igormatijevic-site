@@ -37,7 +37,7 @@ setLang(l);
     box.append(close, stage, name); document.body.append(box);
     close.onclick = () => box.close();
     box.addEventListener('click', e => { if (e.target === box || e.target === stage) box.close(); });
-    box.addEventListener('close', () => { stage.replaceChildren(); }); // stops the sound
+    box.addEventListener('close', () => { if (!box.open) stage.replaceChildren(); }); // stops the sound
   };
   document.addEventListener('click', e => {
     const a = e.target.closest('a[href]');

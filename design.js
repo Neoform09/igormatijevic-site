@@ -111,7 +111,7 @@
       play.setAttribute('aria-label', playing ? 'Ustavi / Pause' : 'Predvajaj / Play');
       if (!playing || !visible) return;
       tick = setInterval(() => {
-        if (p.dataset.view !== 'slides' || touching || document.hidden) return;
+        if (p.dataset.view !== 'slides' || touching || document.hidden || document.querySelector('dialog[open]')) return;
         const n = (cur + 1) % list.length;
         if (list[n].querySelector('img').complete) go(n);
       }, seconds * 1000);

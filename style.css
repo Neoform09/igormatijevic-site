@@ -249,3 +249,6 @@ nav a.cur{color:var(--acc)}
 .project:has(.shots figure:only-child) .slide-nav{display:none}
 #next{padding-bottom:0}#next .head{margin-bottom:0}#lev{padding-top:56px}
 .film h2{font-size:clamp(32px,4vw,56px);margin:12px 0 22px}.film p b{font-weight:500}
+.poem{border-top:1px solid #ddd;padding:48px 0 56px;margin-bottom:0}.poem .label{color:var(--acc)}.poem h2{font-size:clamp(28px,3vw,42px);margin:8px 0 30px}
+.poem .verses{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}.poem .verses p{font:italic 400 clamp(17px,1.55vw,21px)/1.75 "Libre Baskerville",Georgia,serif;color:#222}.poem .by{margin-top:26px;color:var(--mute)}
+@media(max-width:900px){.poem .verses{grid-template-columns:1fr}.poem .verses p{font-size:19px}}

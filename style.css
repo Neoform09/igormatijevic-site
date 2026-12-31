@@ -254,3 +254,5 @@ nav a.cur{color:var(--acc)}
 @media(max-width:900px){.poem .verses{grid-template-columns:1fr}.poem .verses p{font-size:19px}}
 .own{margin-top:56px;font-size:20px;line-height:1.6;color:#333}
 .still{margin:8px 0 64px}.still img{display:block;width:100%;height:auto}.still figcaption{margin-top:14px;font-size:16px;color:#777}
+#villa .compare .tag{left:auto;right:12px;bottom:9px;color:#fff;text-shadow:0 0 6px rgba(0,0,0,.75)}
+#villa .compare .tag.end{left:12px;right:auto}

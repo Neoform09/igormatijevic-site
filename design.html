@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500&family=Jost:wght@300;400;500&family=Libre+Baskerville:ital@0;1&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css?v=fa3e68ae">
+<link rel="stylesheet" href="/style.css?v=eddcca5f">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -36,6 +36,32 @@
 <section id="projects"><div class="wrap">
   <div class="head"><h2 class="cond"><span data-sl>Projekti</span><span data-en>Projects</span></h2></div>
   <!-- data-view="images" = grid of images, data-view="slides" = slideshow -->
+  <article class="project" id="villa" data-view="slides">
+    <div class="project-head">
+      <h3 class="cond"><span data-sl>Vila Skapinova</span><span data-en>Villa Skapinova</span></h3>
+      <div>
+        <span class="label"><span data-sl>Arhitektura / 3D-vizualizacija</span><span data-en>Architecture / 3D visualisation</span></span>
+        <p><span data-sl>Moj projekt vile v Ljubljani: ukrivljena stena iz vidnega betona, tanek bel okvir pred odprtim dvovišinskim prostorom, steklaki in moder balkon nad vhodom.</span><span data-en>My project for a villa in Ljubljana: a curved wall of exposed concrete, a thin white frame in front of an open double-height space, glass bricks and a blue balcony above the entrance.</span></p>
+        <p><span data-sl>Danes na tem naslovu stoji druga stavba. Vilo sem po starih načrtih postavil v 3D in jo umestil v fotografije prave ulice, zanjo pa sem zasnoval tudi nočno osvetlitev.</span><span data-en>Another building stands at this address today. I rebuilt the villa in 3D from the old drawings, placed it in photographs of the real street and designed its lighting for the night.</span></p>
+      </div>
+    </div>
+    <div class="compares">
+      <figure style="--w:1434">
+        <div class="compare">
+          <img src="/img/villa/day.jpg" width="1319" height="736" alt="Villa Skapinova – The street front by day">
+          <div class="after"><img src="/img/villa/night.jpg" width="1319" height="736" alt="Villa Skapinova – The street front at night" loading="lazy"></div>
+          <span class="tag"><span data-sl>Podnevi</span><span data-en>By day</span></span><span class="tag end"><span data-sl>Ponoči</span><span data-en>At night</span></span>
+          <input type="range" min="0" max="100" value="10" aria-label="Podnevi / ponoči – By day / at night">
+          <i class="handle" aria-hidden="true"></i>
+        </div>
+        <figcaption><span data-sl>Pogled z ulice. Povlecite črto za dan ali noč.</span><span data-en>View from the street. Drag the line for day or night.</span></figcaption>
+      </figure>
+    </div>
+    <div class="shots" style="margin-top:40px">
+      <figure><button type="button" class="shot" style="aspect-ratio:16/9"><img src="/img/villa/side.jpg" width="1344" height="756" alt="Villa Skapinova – View along the street" loading="lazy"></button><figcaption><span data-sl>Pogled vzdolž ulice, z betonsko steno v ospredju</span><span data-en>View along the street, with the concrete wall in front</span></figcaption></figure>
+    </div>
+  </article>
+
   <article class="project" id="colnar" data-view="slides">
     <div class="project-head">
       <h3 class="cond"><span data-sl>Vinska klet Colnar</span><span data-en>Colnar Winery</span></h3>

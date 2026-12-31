@@ -4,6 +4,7 @@ document.querySelectorAll('.tile').forEach(t=>{
   img.src=t.dataset.img||'https://i.ytimg.com/vi/'+id+'/maxresdefault.jpg';
   img.onload=()=>{ if(img.naturalWidth<200) img.src='https://i.ytimg.com/vi/'+id+'/hqdefault.jpg'; };
   img.onerror=()=>{ img.src='https://i.ytimg.com/vi/'+id+'/hqdefault.jpg'; };
+  if(t.dataset.pos) img.style.objectPosition=t.dataset.pos;
   t.prepend(img);
   const pl=document.createElement('span'); pl.className='play'; pl.textContent='▶ Play'; t.appendChild(pl);
   if(t.href) return; // opens its own page
@@ -58,4 +59,33 @@ setLang(l);
     stage.replaceChildren(f);
     box.showModal();
   });
+})();
+
+// home: still pictures change by themselves; the small lines jump to one, the button stops and starts them
+(() => {
+  const nav = document.querySelector('.hero-nav'); if (!nav) return;
+  const SECONDS = 5, slides = [...document.querySelectorAll('.hero-slide')];
+  let at = 0, timer = 0, held = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const go = n => {
+    const old = slides[at]; at = (n + slides.length) % slides.length;
+    slides.forEach((s, i) => { s.classList.toggle('on', i === at); s.classList.toggle('was', s === old && i !== at); s.tabIndex = i === at ? 0 : -1; });
+    lines.forEach((l, i) => l.setAttribute('aria-current', i === at));
+    slides[(at + 1) % slides.length].querySelector('img').loading = 'eager';
+    wait();
+  };
+  const wait = () => { clearTimeout(timer); if (!held && !document.hidden) timer = setTimeout(() => go(at + 1), SECONDS * 1000); };
+  const lines = slides.map((s, i) => {
+    const b = document.createElement('button'); b.type = 'button'; b.append(document.createElement('i'));
+    b.setAttribute('aria-label', (i + 1) + ' / ' + slides.length); b.onclick = () => go(i); nav.append(b); return b;
+  });
+  const hold = document.createElement('button'); hold.type = 'button'; hold.className = 'hold';
+  const mark = () => { hold.textContent = held ? '▶' : '❚❚'; hold.setAttribute('aria-label', held ? 'Predvajaj / Play' : 'Ustavi / Pause'); };
+  hold.onclick = () => { held = !held; mark(); held ? clearTimeout(timer) : go(at + 1); };
+  nav.append(hold); mark();
+  // swipe on a phone
+  const box = document.querySelector('.hero-slides'); let x = null;
+  box.addEventListener('touchstart', e => x = e.touches[0].clientX, { passive: true });
+  box.addEventListener('touchend', e => { const d = e.changedTouches[0].clientX - x; if (Math.abs(d) > 45) go(at + (d < 0 ? 1 : -1)); }, { passive: true });
+  document.addEventListener('visibilitychange', wait);
+  go(0);
 })();

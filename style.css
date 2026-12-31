@@ -293,3 +293,12 @@ nav a.cur{color:var(--acc)}
 .interview h3+p{margin-bottom:30px}
 .interview .by{color:var(--mute);font-size:16px}
 @media (max-width:760px){.interview{grid-template-columns:minmax(0,1fr);gap:32px;padding-top:36px}.interview .cutting{position:static;order:2}}
+/* villa: floor plans */
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:64px}
+.plans figure{margin:0}
+.plans h4{font-size:30px;margin:0 0 10px}
+.plans img{display:block;width:100%;height:auto}
+.plans ol{list-style:none;margin:14px 0 0;padding:0;columns:2;column-gap:28px;font-size:17px}
+.plans li{padding:5px 0;break-inside:avoid}
+.plans li b{display:inline-block;width:30px;font:400 16px Oswald,sans-serif;color:var(--acc)}
+@media (max-width:760px){.plans{grid-template-columns:1fr;gap:48px;margin-top:44px}}

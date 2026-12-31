@@ -48,6 +48,7 @@
 
   document.querySelectorAll('.project').forEach(p => {
     const track = p.querySelector('.shots');
+    if (!track) return; // the home page shows a project without a slideshow
     const list = [...track.querySelectorAll('figure')];
     list.forEach((f, i) => f.querySelector('.shot').onclick = () => { stop(); figs = list; show(i); box.showModal(); });
 

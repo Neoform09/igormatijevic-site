@@ -311,8 +311,15 @@ nav a.cur{color:var(--acc)}
 .onset{margin:36px 0 0}
 .onset img{display:block;width:100%;height:auto}
 .onset figcaption{margin-top:12px;font-size:16px;color:var(--mute)}
-/* IMDb, Facebook, YouTube */
-.social{display:inline-flex;flex-wrap:wrap;gap:8px 26px}
-.contact .social{display:flex;margin-top:34px;font-size:20px}
-.contact .social a{border-bottom:1px solid rgba(255,255,255,.4);padding-bottom:3px}
-.contact .social a:hover{color:var(--amber);border-color:var(--amber)}
+/* bottom line: always visible, with logos */
+footer{position:sticky;bottom:0;z-index:19;padding:0}
+footer .wrap{align-items:center;flex-wrap:nowrap;height:56px}
+.social{display:flex;align-items:center;gap:10px}
+.social a{display:grid;place-items:center;width:44px;height:44px;color:#fff}
+.social svg{width:26px;height:26px;fill:currentColor;transition:fill .2s}
+.social a:first-child svg{width:34px;height:34px}
+.social a:hover svg{fill:var(--amber)}
+.social a:focus-visible{outline:3px solid var(--acc)}
+footer .wrap>span:first-child{font-size:16px;white-space:nowrap}
+@media (max-width:760px){footer .wrap>span:first-child i{display:none}.social{gap:4px;margin-right:-6px}}
+@media print{footer{position:static}}

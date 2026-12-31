@@ -307,3 +307,7 @@ nav a.cur{color:var(--acc)}
 .webclip{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px}
 .webclip h2{font-size:clamp(30px,3.2vw,46px)}
 @media (max-width:760px){.webclip{grid-template-columns:minmax(0,1fr);gap:32px}.webclip .cutting{order:0}}
+/* about: photo from a set */
+.onset{margin:36px 0 0}
+.onset img{display:block;width:100%;height:auto}
+.onset figcaption{margin-top:12px;font-size:16px;color:var(--mute)}

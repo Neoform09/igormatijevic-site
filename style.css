@@ -302,3 +302,4 @@ nav a.cur{color:var(--acc)}
 .plans li{padding:5px 0;break-inside:avoid}
 .plans li b{display:inline-block;width:30px;font:400 16px Oswald,sans-serif;color:var(--acc)}
 @media (max-width:760px){.plans{grid-template-columns:1fr;gap:48px;margin-top:44px}}
+.hero-slide:after{content:"";position:absolute;inset:55% 0 0;background:linear-gradient(0deg,rgba(0,0,0,.55),rgba(0,0,0,0));pointer-events:none}

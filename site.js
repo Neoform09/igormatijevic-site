@@ -14,7 +14,7 @@ function setLang(l){
   document.documentElement.lang=l;
   document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===l));
   const d=document.documentElement.dataset;
-  document.title=(l==='en'?d.titleEn:d.titleSl)||(l==='en'?'Igor Matijević · Video, editing, film':'Igor Matijević · Video, montaža, film');
+  document.title=(l==='en'?d.titleEn:d.titleSl)||(l==='en'?'Igor Matijević · Film, architecture, design':'Igor Matijević · Film, arhitektura, design');
   try{localStorage.setItem('lang',l)}catch(e){}
 }
 document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.l));

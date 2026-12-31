@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://igormatijevic.com/sitemap.xml

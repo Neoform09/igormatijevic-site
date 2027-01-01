@@ -323,3 +323,6 @@ footer .wrap{align-items:center;flex-wrap:nowrap;flex-direction:row-reverse;heig
 footer .wrap>span:first-child{font-size:16px;white-space:nowrap}
 @media (max-width:760px){footer .wrap>span:first-child i{display:none}.social{gap:4px}}
 @media print{footer{position:static}}
+/* contact background: the logo's Sigma in motion; turned on its side it is a wolf */
+.contact{background:var(--ink) url(/img/contact/sigma.jpg) right center/auto 100% no-repeat}
+@media (max-width:640px){.contact{background:var(--ink) url(/img/contact/sigma-m.jpg) right 0 bottom 36px/auto 250px no-repeat;padding-bottom:320px}}
